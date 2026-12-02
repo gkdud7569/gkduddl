@@ -42,10 +42,22 @@
     .hero-copy > p:last-child { margin: 12px 0 0; color: #777064; font-size: 14px; line-height: 1.7; }
     .start-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin-top: 18px; padding: 0 22px; border: 0; border-radius: 13px; background: var(--orange-dark); color: white; font-size: 13px; font-weight: 800; box-shadow: 0 8px 20px rgba(199,97,50,.18); }
     .start-button:hover { background: #ad5026; transform: translateY(-1px); }
-    body:not(.started) .app-shell { width: min(1120px, calc(100% - 48px)); min-height: 100vh; padding: 34px 0 64px; }
-    .main-landing { display: block; position: relative; width: 100%; }
-    .main-landing img { display: block; width: 100%; height: auto; border-radius: 25px; }
-    .landing-start-button { position: absolute; left: 50%; top: 88.7%; width: 8.2%; min-width: 86px; height: 6.2%; min-height: 40px; border: 0; border-radius: 12px; background: transparent; color: transparent; transform: translate(-50%, -50%); }
+    body:not(.started) { min-height: 100vh; background: radial-gradient(ellipse at 50% 0, #fffdf8 0, var(--paper) 68%); }
+    body:not(.started) .app-shell { display: grid; width: min(1180px, calc(100% - 64px)); min-height: 100vh; align-items: center; padding: 36px 0; }
+    .main-landing { display: grid; width: 100%; min-height: min(660px, calc(100vh - 72px)); grid-template-columns: 1.05fr .95fr; align-items: center; overflow: hidden; border: 1px solid #eee6d9; border-radius: 32px; background: linear-gradient(125deg, #f3e7d5, #eee0cc 58%, #e8d6bf); box-shadow: 0 24px 70px rgba(58,45,28,.09); }
+    .landing-art { position: relative; display: grid; min-width: 0; height: 100%; min-height: 560px; place-items: center; overflow: hidden; }
+    .landing-art::before { position: absolute; width: min(82%, 480px); aspect-ratio: 1; border-radius: 50%; background: rgba(255,250,242,.52); content: ""; }
+    .landing-art img { position: relative; display: block; width: min(94%, 570px); max-height: 610px; border: 6px solid rgba(255,254,250,.72); border-radius: 28px; object-fit: cover; box-shadow: 0 20px 38px rgba(66,48,30,.15); }
+    .landing-copy { position: relative; z-index: 1; width: min(100% - 48px, 470px); margin: 0 auto; padding: 48px 0; }
+    .landing-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 22px; color: var(--orange-dark); font-size: 11px; font-weight: 800; letter-spacing: 1.8px; }
+    .landing-kicker::before { width: 22px; height: 1px; background: currentColor; content: ""; }
+    .landing-title { margin: 0; font-size: clamp(38px, 5vw, 58px); font-weight: 800; letter-spacing: -2.6px; line-height: 1.2; }
+    .landing-description { max-width: 350px; margin: 20px 0 0; color: #71695e; font-size: 16px; line-height: 1.85; word-break: keep-all; }
+    .landing-start-button { display: inline-flex; min-width: 174px; min-height: 54px; align-items: center; justify-content: center; gap: 18px; margin-top: 34px; padding: 0 22px; border: 0; border-radius: 15px; background: var(--orange-dark); color: white; font-size: 15px; font-weight: 800; box-shadow: 0 10px 24px rgba(199,97,50,.22); transition: transform .18s, background .18s, box-shadow .18s; }
+    .landing-start-button::after { content: "→"; font-size: 18px; font-weight: 500; transition: transform .18s; }
+    .landing-start-button:hover { background: #ad5026; box-shadow: 0 13px 28px rgba(199,97,50,.28); transform: translateY(-2px); }
+    .landing-start-button:hover::after { transform: translateX(3px); }
+    .landing-start-button:focus-visible { outline: 3px solid #f2a47d; outline-offset: 4px; }
     body.started .main-landing { display: none; }
     body:not(.started) .topbar,
     body:not(.started) .hero { display: none; }
@@ -124,10 +136,16 @@
     @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @media (max-width: 780px) {
       .app-shell { width: min(100% - 32px, 640px); padding-top: 22px; }
-      body:not(.started) .app-shell { width: 100%; max-width: 520px; min-height: 100vh; margin: 0 auto; padding: 0; }
-      body:not(.started) .main-landing { display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 12px; }
-      body:not(.started) .main-landing img { width: 100%; height: calc(100vh - 24px); object-fit: cover; object-position: center; border-radius: 18px; }
-      body:not(.started) .landing-start-button { top: 69%; width: 30%; min-width: 112px; max-width: 132px; height: 7%; min-height: 44px; }
+      body:not(.started) .app-shell { display: grid; width: min(100% - 32px, 540px); min-height: 100svh; padding: 16px 0; }
+      body:not(.started) .main-landing { min-height: min(760px, calc(100svh - 32px)); grid-template-columns: 1fr; grid-template-rows: minmax(250px, 1fr) auto; align-content: center; border-radius: 26px; }
+      body:not(.started) .landing-art { min-height: 0; }
+      body:not(.started) .landing-art img { width: min(76%, 390px); max-height: 42svh; }
+      body:not(.started) .landing-art::before { width: min(65%, 310px); }
+      body:not(.started) .landing-copy { width: min(100% - 48px, 430px); padding: 0 0 36px; text-align: center; }
+      body:not(.started) .landing-kicker { margin-bottom: 14px; }
+      body:not(.started) .landing-title { font-size: clamp(36px, 8vw, 48px); letter-spacing: -1.8px; }
+      body:not(.started) .landing-description { margin: 12px auto 0; font-size: 14px; }
+      body:not(.started) .landing-start-button { min-width: 190px; min-height: 52px; margin-top: 22px; }
       .hero { margin-top: 30px; padding: 26px; }
       .yearly-summary { grid-template-columns: 1fr 1fr; }
       .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -138,7 +156,23 @@
     }
     @media (max-width: 520px) {
       .app-shell { width: calc(100% - 28px); padding-top: 17px; }
-      body:not(.started) .app-shell { width: 100%; padding: 0; }
+      body:not(.started) .app-shell { width: 100%; min-height: 100svh; padding: 0; }
+      body:not(.started) .main-landing { min-height: 100svh; grid-template-rows: minmax(270px, 43svh) auto; align-content: center; border: 0; border-radius: 0; box-shadow: none; }
+      body:not(.started) .landing-art img { width: min(78%, 330px); max-height: 39svh; }
+      body:not(.started) .landing-art::before { width: min(68%, 280px); }
+      body:not(.started) .landing-copy { width: calc(100% - 44px); align-self: start; padding: 8px 0 28px; }
+      body:not(.started) .landing-kicker { margin-bottom: 12px; font-size: 10px; }
+      body:not(.started) .landing-title { font-size: clamp(34px, 9.5vw, 42px); letter-spacing: -1.6px; }
+      body:not(.started) .landing-description { max-width: 300px; font-size: 13px; line-height: 1.7; }
+      body:not(.started) .landing-start-button { width: min(100%, 300px); min-height: 52px; margin-top: 20px; }
+      @media (max-height: 700px) {
+        body:not(.started) .main-landing { grid-template-rows: minmax(210px, 38svh) 1fr; }
+        body:not(.started) .landing-art img { max-height: 34svh; }
+        body:not(.started) .landing-copy { padding-top: 0; }
+        body:not(.started) .landing-kicker { margin-bottom: 8px; }
+        body:not(.started) .landing-description { margin-top: 8px; }
+        body:not(.started) .landing-start-button { min-height: 48px; margin-top: 14px; }
+      }
       .date-label { display: none; }
       .primary-button { min-height: 40px; padding: 0 13px; font-size: 13px; }
       .hero { min-height: 390px; margin: 24px 0 18px; padding: 20px 16px; border-radius: 20px; }
@@ -165,8 +199,15 @@
 <body>
   <main class="app-shell">
     <section class="main-landing" aria-label="독서 기록 시작 화면">
-      <img src="main-screen.png" alt="햄찌의 책갈피 메인 화면">
-      <button class="landing-start-button" id="mainStartButton" type="button" aria-label="시작하기">시작하기</button>
+      <div class="landing-art">
+        <img src="hamster-reading.png" alt="책을 읽는 햄스터">
+      </div>
+      <div class="landing-copy">
+        <p class="landing-kicker">MY LITTLE BOOK NOOK</p>
+        <h1 class="landing-title">오늘은 어떤 책을<br>읽어볼까요?</h1>
+        <p class="landing-description">햄찌와 함께 책 한 권의 즐거움을 차곡차곡 쌓아가요.</p>
+        <button class="landing-start-button" id="mainStartButton" type="button">시작하기</button>
+      </div>
     </section>
 
     <header class="topbar">
